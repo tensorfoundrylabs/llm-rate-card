@@ -438,6 +438,19 @@ def test_build_pricing_tiers_any_threshold_in_order() -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    ("raw_key", "model_id"),
+    [
+        ("groq/openai/gpt-oss-120b", "openai/gpt-oss-120b"),
+        ("groq/groq/compound", "groq/compound"),
+    ],
+)
+def test_groq_model_id_is_what_the_api_accepts(raw_key: str, model_id: str) -> None:
+    entry = _transform_entry(raw_key, {"litellm_provider": "groq", "input_cost_per_token": 1e-06})
+    assert entry is not None
+    assert (entry["key"], entry["model_id"]) == (f"groq:{model_id}", model_id)
+
+
 # ── build_pricing_tiers edge cases ───────────────────────────────────────────
 
 

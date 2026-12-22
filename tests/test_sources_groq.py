@@ -20,25 +20,25 @@ def test_extract_returns_models(entries):
 
 
 def test_llama33_70b_prices(entries):
-    row = next(e for e in entries if e["model_id"] == "groq/llama-3.3-70b-versatile")
+    row = next(e for e in entries if e["model_id"] == "llama-3.3-70b-versatile")
     assert row["input_per_million"] == pytest.approx(0.59)
     assert row["output_per_million"] == pytest.approx(0.79)
 
 
 def test_namespaced_model_id_present(entries):
     ids = {e["model_id"] for e in entries}
-    assert "groq/openai/gpt-oss-120b" in ids
-    assert "groq/openai/gpt-oss-20b" in ids
+    assert "openai/gpt-oss-120b" in ids
+    assert "openai/gpt-oss-20b" in ids
 
 
 def test_kimi_prices(entries):
-    row = next(e for e in entries if e["model_id"] == "groq/moonshotai/kimi-k2-instruct-0905")
+    row = next(e for e in entries if e["model_id"] == "moonshotai/kimi-k2-instruct-0905")
     assert row["input_per_million"] == pytest.approx(1.0)
     assert row["output_per_million"] == pytest.approx(3.0)
 
 
 def test_cache_read_on_namespaced_models(entries):
-    row = next(e for e in entries if e["model_id"] == "groq/openai/gpt-oss-120b")
+    row = next(e for e in entries if e["model_id"] == "openai/gpt-oss-120b")
     assert "cache_read_per_million" in row
     # Cached input column ($0.075) is distinct from uncached input ($0.15)
     assert row["cache_read_per_million"] == pytest.approx(0.075)
@@ -46,9 +46,9 @@ def test_cache_read_on_namespaced_models(entries):
 
 
 def test_provider_and_key(entries):
-    row = next(e for e in entries if e["model_id"] == "groq/llama-3.3-70b-versatile")
+    row = next(e for e in entries if e["model_id"] == "llama-3.3-70b-versatile")
     assert row["provider"] == "groq"
-    assert row["key"] == "groq:groq/llama-3.3-70b-versatile"
+    assert row["key"] == "groq:llama-3.3-70b-versatile"
     assert row["sources"] == ["groq-direct"]
 
 

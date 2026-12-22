@@ -85,7 +85,15 @@ def _map_provider(litellm_provider: str) -> Provider | None:
 def _derive_key_and_model_id(raw_key: str, provider: Provider) -> tuple[str, str]:
     model_id = raw_key
     # Strip provider prefixes so model_id matches what the provider API expects
-    for prefix in ("bedrock/", "gemini/", "vertex_ai/", "openrouter/", "mistral/", "deepseek/"):
+    for prefix in (
+        "bedrock/",
+        "gemini/",
+        "vertex_ai/",
+        "openrouter/",
+        "mistral/",
+        "deepseek/",
+        "groq/",
+    ):
         if model_id.startswith(prefix):
             model_id = model_id[len(prefix) :]
             break

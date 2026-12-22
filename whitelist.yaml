@@ -186,12 +186,11 @@ cohere:
   - command-r-plus
 
 # ── Groq (hosted open-source inference) ──────────────────────────────────────
-# Groq model_ids retain the groq/ namespace prefix (not stripped by the pipeline).
 groq:
-  - groq/llama-3.3-70b-versatile
-  - groq/openai/gpt-oss-120b
-  - groq/meta-llama/llama-4-maverick-17b-128e-instruct
-  - groq/meta-llama/llama-4-scout-17b-16e-instruct
+  - llama-3.3-70b-versatile
+  - openai/gpt-oss-120b
+  - meta-llama/llama-4-maverick-17b-128e-instruct
+  - meta-llama/llama-4-scout-17b-16e-instruct
 
 # ── Perplexity ────────────────────────────────────────────────────────────────
 # Perplexity model_ids retain the perplexity/ namespace prefix (not stripped).
