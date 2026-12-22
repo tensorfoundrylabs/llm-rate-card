@@ -70,7 +70,7 @@ class Groq(BaseScraper):
                     continue
 
                 # Table 4 IDs already contain slashes (namespaced); table 0 names need slugification.
-                model_id = f"groq/{raw_id}" if "/" in raw_id else f"groq/{_name_to_slug(raw_id)}"
+                model_id = raw_id if "/" in raw_id else _name_to_slug(raw_id)
 
                 if model_id in seen:
                     continue
