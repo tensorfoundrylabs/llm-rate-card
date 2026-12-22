@@ -27,6 +27,7 @@ sources.yaml -> fetch -> transform -> merge -> filter -> verified carry-forward 
 | `generate.py` | Orchestration. Knows nothing source-specific. |
 | `sources/base.py` | `Source` Protocol and registry loader. |
 | `sources/litellm.py` | LiteLLM-specific fetch and transform. All LiteLLM details live here. |
+| `sources/manual.py` | Reads `manual.yaml`, the hand-verified entries no other source carries. |
 | `sources/_http.py` | Shared HTTP fetch helper used by all sources. |
 | `sources/_normalise.py` | Shared numeric helpers (round_per_million). |
 | `sources/_scraper.py` | `BaseScraper` template-method base for secondary HTML scrapers. |
@@ -38,6 +39,10 @@ sources.yaml -> fetch -> transform -> merge -> filter -> verified carry-forward 
 | `changelog.py` | Format release notes (one-liner with GitHub compare URL). |
 | `config.py` | Parse `config.yaml`. |
 | `types.py` | TypedDicts mirroring the schema. |
+
+## Adding a model by hand
+
+Add its `provider:model_id` to `whitelist.yaml`. If LiteLLM and the scrapers do not carry it, also add an entry to `manual.yaml`, taking every value from the provider's own page and recording that page in `source_url`. The `manual` source is applied last, so remove its entry once LiteLLM catches up.
 
 ## Adding a source
 

@@ -67,3 +67,11 @@
   role: secondary
   enabled: true
   url: "https://mistral.ai/pricing"
+
+# Last, so that a hand-verified value wins over an upstream one.
+- module: rate_card.sources.manual
+  class: Manual
+  name: manual
+  role: secondary
+  enabled: true
+  path: "manual.yaml"

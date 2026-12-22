@@ -1,0 +1,256 @@
+# Hand-verified entries for models that no other source carries.
+# Prices are USD per 1M tokens at the standard (global) rate, copied from source_url.
+# Remove an entry once LiteLLM lists the model, so that it cannot go stale here.
+
+- provider: "vertex"
+  model_id: "claude-opus-5-6"
+  mode: "chat"
+  input_per_million: 4.0
+  output_per_million: 20.0
+  cache_read_per_million: 0.2
+  cache_write_per_million: 5.0
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://cloud.google.com/model-garden/partner-models/pricing"
+
+- provider: "vertex"
+  model_id: "claude-sonnet-5-6"
+  mode: "chat"
+  input_per_million: 2.0
+  output_per_million: 10.0
+  cache_read_per_million: 0.1
+  cache_write_per_million: 2.5
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://cloud.google.com/model-garden/partner-models/pricing"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-fable-5.1"
+  mode: "chat"
+  input_per_million: 10.0
+  output_per_million: 50.0
+  cache_read_per_million: 0.25
+  cache_write_per_million: 12.5
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-fable-5.1"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-fable-5"
+  mode: "chat"
+  input_per_million: 10.0
+  output_per_million: 50.0
+  cache_read_per_million: 1.0
+  cache_write_per_million: 12.5
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-fable-5"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-mythos-5.2"
+  mode: "chat"
+  input_per_million: 8.0
+  output_per_million: 40.0
+  cache_read_per_million: 0.2
+  cache_write_per_million: 10.0
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-mythos-5.2"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-mythos-5.1"
+  mode: "chat"
+  input_per_million: 10.0
+  output_per_million: 50.0
+  cache_read_per_million: 0.25
+  cache_write_per_million: 12.5
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-mythos-5.1"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-mythos-5"
+  mode: "chat"
+  input_per_million: 10.0
+  output_per_million: 50.0
+  cache_read_per_million: 1.0
+  cache_write_per_million: 12.5
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-mythos-5"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-opus-5.6"
+  mode: "chat"
+  input_per_million: 4.0
+  output_per_million: 20.0
+  cache_read_per_million: 0.2
+  cache_write_per_million: 5.0
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-opus-5.6"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-opus-5.5"
+  mode: "chat"
+  input_per_million: 4.0
+  output_per_million: 20.0
+  cache_read_per_million: 0.2
+  cache_write_per_million: 5.0
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-opus-5.5"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-opus-5"
+  mode: "chat"
+  input_per_million: 5.0
+  output_per_million: 25.0
+  cache_read_per_million: 0.5
+  cache_write_per_million: 6.25
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-opus-5"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-opus-4.8"
+  mode: "chat"
+  input_per_million: 5.0
+  output_per_million: 25.0
+  cache_read_per_million: 0.5
+  cache_write_per_million: 6.25
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-opus-4.8"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-opus-4.7"
+  mode: "chat"
+  input_per_million: 5.0
+  output_per_million: 25.0
+  cache_read_per_million: 0.5
+  cache_write_per_million: 6.25
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-opus-4.7"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-opus-4.6"
+  mode: "chat"
+  input_per_million: 5.0
+  output_per_million: 25.0
+  cache_read_per_million: 0.5
+  cache_write_per_million: 6.25
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-opus-4.6"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-opus-4.5"
+  mode: "chat"
+  input_per_million: 5.0
+  output_per_million: 25.0
+  cache_read_per_million: 0.5
+  cache_write_per_million: 6.25
+  context_window: 200000
+  max_output_tokens: 64000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-opus-4.5"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-sonnet-5.6"
+  mode: "chat"
+  input_per_million: 2.0
+  output_per_million: 10.0
+  cache_read_per_million: 0.1
+  cache_write_per_million: 2.5
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-sonnet-5.5"
+  mode: "chat"
+  input_per_million: 2.0
+  output_per_million: 10.0
+  cache_read_per_million: 0.1
+  cache_write_per_million: 2.5
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-sonnet-5.5"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-sonnet-5"
+  mode: "chat"
+  input_per_million: 2.0
+  output_per_million: 10.0
+  cache_read_per_million: 0.2
+  cache_write_per_million: 2.5
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-sonnet-5"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-sonnet-4.6"
+  mode: "chat"
+  input_per_million: 3.0
+  output_per_million: 15.0
+  cache_read_per_million: 0.3
+  cache_write_per_million: 3.75
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-sonnet-4.6"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-sonnet-4.5"
+  mode: "chat"
+  input_per_million: 3.0
+  output_per_million: 15.0
+  cache_read_per_million: 0.3
+  cache_write_per_million: 3.75
+  context_window: 1000000
+  max_output_tokens: 64000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-sonnet-4.5"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-haiku-5.5"
+  mode: "chat"
+  input_per_million: 0.1
+  output_per_million: 0.5
+  cache_read_per_million: 0.01
+  cache_write_per_million: 0.125
+  pricing_tiers: [{"above_input_tokens": 100000, "input_per_million": 0.5, "output_per_million": 2.5, "cache_read_per_million": 0.05, "cache_write_per_million": 0.625}]
+  context_window: 1000000
+  max_output_tokens: 128000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-haiku-5.5"
+
+- provider: "openrouter"
+  model_id: "anthropic/claude-haiku-4.5"
+  mode: "chat"
+  input_per_million: 1.0
+  output_per_million: 5.0
+  cache_read_per_million: 0.1
+  cache_write_per_million: 1.25
+  context_window: 200000
+  max_output_tokens: 64000
+  capabilities: ["tools", "structured_output", "prompt_caching", "reasoning", "vision", "pdf_input", "web_search"]
+  source_url: "https://openrouter.ai/anthropic/claude-haiku-4.5"
