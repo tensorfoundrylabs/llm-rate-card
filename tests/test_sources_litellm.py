@@ -422,6 +422,22 @@ def test_build_capabilities_unknown_supports_field_ignored() -> None:
     assert caps == []
 
 
+def test_build_pricing_tiers_any_threshold_in_order() -> None:
+    tiers = _build_pricing_tiers(
+        {
+            "input_cost_per_token_above_272k_tokens": 4e-06,
+            "input_cost_per_token_above_100k_tokens": 5e-07,
+            "cache_read_input_token_cost_above_100k_tokens": 5e-08,
+            "input_cost_per_token_above_100k_tokens_priority": 9e-06,
+            "cache_creation_input_token_cost_above_1hr": 2e-07,
+        }
+    )
+    assert tiers == [
+        {"above_input_tokens": 100_000, "input_per_million": 0.5, "cache_read_per_million": 0.05},
+        {"above_input_tokens": 272_000, "input_per_million": 4.0},
+    ]
+
+
 # ── build_pricing_tiers edge cases ───────────────────────────────────────────
 
 

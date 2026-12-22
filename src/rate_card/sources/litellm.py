@@ -1,4 +1,5 @@
 import logging
+import re
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any, Literal
@@ -63,6 +64,16 @@ _VALID_MODES: frozenset[Mode] = frozenset(
 
 _TOKENS_PER_MILLION = 1_000_000
 
+# Anchored so that the _priority, _flex and _above_1hr variants are not read as tiers.
+_TIER_KEY_RE = re.compile(r"^input_cost_per_token_above_(\d+)k_tokens$")
+
+_TIER_FIELDS = (
+    ("input_cost_per_token", "input_per_million"),
+    ("output_cost_per_token", "output_per_million"),
+    ("cache_read_input_token_cost", "cache_read_per_million"),
+    ("cache_creation_input_token_cost", "cache_write_per_million"),
+)
+
 
 def _map_provider(litellm_provider: str) -> Provider | None:
     provider = _PROVIDER_MAP.get(litellm_provider)
@@ -97,25 +108,15 @@ def _build_capabilities(entry: dict[str, Any]) -> list[Capability]:
 
 
 def _build_pricing_tiers(entry: dict[str, Any]) -> list[PricingTier]:
+    thresholds = sorted(int(m.group(1)) for key in entry if (m := _TIER_KEY_RE.match(key)))
     tiers: list[PricingTier] = []
-    if entry.get("input_cost_per_token_above_200k_tokens") is not None:
-        tier: PricingTier = {"above_input_tokens": 200_000}
-        in_cost = entry.get("input_cost_per_token_above_200k_tokens")
-        if in_cost is not None:
-            tier["input_per_million"] = round_per_million(float(in_cost) * _TOKENS_PER_MILLION)
-        out_cost = entry.get("output_cost_per_token_above_200k_tokens")
-        if out_cost is not None:
-            tier["output_per_million"] = round_per_million(float(out_cost) * _TOKENS_PER_MILLION)
-        cache_read = entry.get("cache_read_input_token_cost_above_200k_tokens")
-        if cache_read is not None:
-            tier["cache_read_per_million"] = round_per_million(
-                float(cache_read) * _TOKENS_PER_MILLION
-            )
-        cache_write = entry.get("cache_creation_input_token_cost_above_200k_tokens")
-        if cache_write is not None:
-            tier["cache_write_per_million"] = round_per_million(
-                float(cache_write) * _TOKENS_PER_MILLION
-            )
+    for thousands in thresholds:
+        suffix = f"_above_{thousands}k_tokens"
+        tier: PricingTier = {"above_input_tokens": thousands * 1_000}
+        for upstream, field in _TIER_FIELDS:
+            cost = entry.get(upstream + suffix)
+            if cost is not None:
+                tier[field] = round_per_million(float(cost) * _TOKENS_PER_MILLION)  # type: ignore[literal-required]
         tiers.append(tier)
     return tiers
 
