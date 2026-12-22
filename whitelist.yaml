@@ -118,6 +118,7 @@ openai:
   # GPT-6 family
   - gpt-6.3-astra
   - gpt-6.2-sol
+  - gpt-6-sol
   - gpt-6.1-terra
   - gpt-6-luna
   # GPT-4o family
@@ -224,6 +225,8 @@ openrouter:
   - anthropic/claude-haiku-4.5
   - anthropic/claude-3.5-sonnet
   # OpenAI via OpenRouter
+  - openai/gpt-6-sol
+  - openai/gpt-6-luna
   - openai/gpt-4.1
   - openai/gpt-4.1-mini
   - openai/gpt-4.1-nano
